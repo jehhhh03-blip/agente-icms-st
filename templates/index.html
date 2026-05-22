@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agente ICMS-ST | Construcont — Soluções Contábeis e Empresariais</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --prim:      #E31E24;   /* Vermelho Construcont */
+      --prim-esc:  #B01218;   /* Vermelho escuro */
+      --prim-cl:   #FDECEA;   /* Vermelho claríssimo */
+      --carvao:    #3D3D3D;   /* Carvão Construcont */
+      --carvao-md: #5C5C5C;   /* Cinza médio */
+      --carvao-cl: #F5F5F5;   /* Fundo */
+      --verde:     #057a55;
+      --verde-cl:  #d1fae5;
+      --laranja:   #c27803;
+      --laranja-cl:#fef3c7;
+      --cinza:     #3D3D3D;
+      --borda:     #E0E0E0;
+      --raio:      10px;
+      --sombra:    0 4px 24px rgba(0,0,0,.10);
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--carvao); background: #F2F2F2; }
+    a { color: var(--prim); text-decoration: none; }
+
+    /* ── Navbar ────────────────────────────────────────────────── */
+    nav {
+      background: #fff;
+      border-bottom: 3px solid var(--prim);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 66px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+    nav .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    nav .logo-wrap img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+    nav .logo-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--borda);
+    }
+    nav .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    nav .logo-text .nav-title {
+      font-weight: 800;
+      font-size: .95rem;
+      color: var(--carvao);
+      letter-spacing: .01em;
+    }
+    nav .logo-text .nav-title span { color: var(--prim); }
+    nav .logo-text .nav-sub {
+      font-size: .68rem;
+      color: var(--carvao-md);
+      font-weight: 500;
+      letter-spacing: .03em;
+    }
+    nav .badge {
+      background: var(--prim);
+      color: #fff;
+      font-size: .62rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--carvao) 0%, #5a0f12 55%, var(--prim) 100%);
+      color: #fff;
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      pointer-events: none;
+    }
+    .hero-brand {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.2; }
+    .hero h1 span { color: #ffb3b5; }
+    .hero p  { margin-top: .8rem; font-size: 1rem; opacity: .88; max-width: 600px; margin-inline: auto; }
+    .hero .pills {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      justify-content: center;
+    }
+    .hero .pills span {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 20px;
+      padding: .22rem .8rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    /* ── Main layout ───────────────────────────────────────────── */
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+    /* ── Card ──────────────────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: var(--raio);
+      border: 1px solid var(--borda);
+      box-shadow: var(--sombra);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--carvao);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding-bottom: .7rem;
+      border-bottom: 2px solid var(--prim-cl);
+    }
+    .card h2 .ico { width: 20px; height: 20px; flex-shrink: 0; color: var(--prim); }
+
+    /* ── Upload zone ───────────────────────────────────────────── */
+    #dropzone {
+      border: 2.5px dashed #f8a0a2;
+      border-radius: var(--raio);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      background: #FFF8F8;
+      position: relative;
+    }
+    #dropzone:hover, #dropzone.drag-over {
+      border-color: var(--prim);
+      background: var(--prim-cl);
+    }
+    #dropzone input[type=file] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    #dropzone .upload-icon { font-size: 2.8rem; line-height: 1; margin-bottom: .6rem; }
+    #dropzone .upload-text { font-size: 1rem; font-weight: 700; color: var(--carvao); }
+    #dropzone .upload-sub  { font-size: .82rem; color: var(--carvao-md); margin-top: .3rem; }
+    #file-name {
+      margin-top: .9rem;
+      font-size: .88rem;
+      color: var(--prim);
+      font-weight: 600;
+      display: none;
+    }
+
+    /* ── Botão ─────────────────────────────────────────────────── */
+    #btn-analisar {
+      width: 100%;
+      margin-top: 1.2rem;
+      padding: .9rem;
+      background: linear-gradient(90deg, var(--prim-esc), var(--prim));
+      color: #fff;
+      border: none;
+      border-radius: var(--raio);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s, transform .1s;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    #btn-analisar:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+    #btn-analisar:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ── Loading ───────────────────────────────────────────────── */
+    #loading {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+    .spinner {
+      width: 44px; height: 44px;
+      border: 4px solid #f8d0d0;
+      border-top-color: var(--prim);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto .9rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loading p { color: var(--carvao-md); font-size: .92rem; }
+
+    /* ── Erro ──────────────────────────────────────────────────── */
+    #erro-box {
+      display: none;
+      background: var(--prim-cl);
+      border: 1px solid #f8a0a2;
+      border-radius: var(--raio);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--prim-esc);
+      font-size: .92rem;
+      font-weight: 500;
+      border-left: 4px solid var(--prim);
+    }
+
+    /* ── Resultado: resumo topo ────────────────────────────────── */
+    #resultado { display: none; }
+
+    .res-header {
+      background: linear-gradient(90deg, var(--carvao), var(--prim-esc));
+      color: #fff;
+      border-radius: var(--raio);
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-left: 5px solid var(--prim);
+    }
+    .res-header .res-titulo { font-size: .9rem; opacity: .8; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+    .res-header .res-total  { font-size: 2rem; font-weight: 800; }
+    .res-header .res-nfe    { font-size: .82rem; opacity: .72; margin-top: .25rem; }
+    .res-header .badge-conf {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: .3rem .9rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    /* ── Kpi cards ─────────────────────────────────────────────── */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: .8rem;
+      margin-bottom: 1.2rem;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 1rem 1.2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+      border-top: 3px solid var(--borda);
+      transition: border-top-color .2s;
+    }
+    .kpi:hover { border-top-color: var(--prim); }
+    .kpi .kpi-label { font-size: .68rem; color: var(--carvao-md); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+    .kpi .kpi-val   { font-size: 1.3rem; font-weight: 800; margin-top: .3rem; color: var(--carvao); }
+    .kpi .kpi-val.verm   { color: var(--prim); }
+    .kpi .kpi-val.verde  { color: var(--verde); }
+    .kpi .kpi-val.laranja { color: var(--laranja); }
+
+    /* ── Tabs ──────────────────────────────────────────────────── */
+    .tabs { display: flex; gap: .3rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: .45rem 1rem;
+      border: 1px solid var(--borda);
+      background: #fff;
+      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--carvao-md);
+      transition: all .15s;
+    }
+    .tab-btn:hover { border-color: var(--prim); color: var(--prim); }
+    .tab-btn.ativo {
+      background: var(--prim);
+      color: #fff;
+      border-color: var(--prim);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.ativo { display: block; }
+
+    /* ── Tabela de itens ───────────────────────────────────────── */
+    .tabela-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    thead th {
+      background: var(--carvao);
+      color: #fff;
+      padding: .65rem .9rem;
+      text-align: left;
+      font-size: .71rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    thead th:first-child { border-radius: 0; }
+    tbody td {
+      padding: .65rem .9rem;
+      border-bottom: 1px solid var(--borda);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #FFF8F8; }
+    .tag {
+      display: inline-block;
+      padding: .15rem .55rem;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .tag-sim    { background: var(--verde-cl);   color: var(--verde); }
+    .tag-nao    { background: var(--prim-cl);    color: var(--prim); }
+    .tag-medio  { background: var(--laranja-cl); color: var(--laranja); }
+    .tag-alto   { background: var(--verde-cl);   color: var(--verde); }
+    .tag-baixo  { background: var(--prim-cl);    color: var(--prim); }
+
+    /* ── Detalhe do item ───────────────────────────────────────── */
+    .item-detail {
+      background: #FAFAFA;
+      border: 1px solid var(--borda);
+      border-left: 4px solid var(--prim);
+      border-radius: var(--raio);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .item-detail h3 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--carvao);
+      margin-bottom: .9rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--borda);
+    }
+    .item-detail h3 span { color: var(--prim); }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: .5rem .8rem;
+    }
+    .detail-row { display: flex; flex-direction: column; }
+    .detail-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .05em; color: #9ca3af; font-weight: 700; }
+    .detail-val   { font-size: .85rem; font-weight: 600; color: var(--carvao); margin-top: .1rem; }
+
+    /* ── Passos cálculo ────────────────────────────────────────── */
+    .passos-box {
+      background: #1A1A1A;
+      color: #E8E8E8;
+      border-radius: var(--raio);
+      padding: 1.2rem 1.4rem;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: .78rem;
+      line-height: 1.75;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-top: .8rem;
+      border-left: 3px solid var(--prim);
+    }
+    .passos-box .passo-n       { color: #FF8A8C; font-weight: 700; }
+    .passos-box .passo-formula { color: #7DD9A8; }
+    .passos-box .passo-result  { color: #FFD166; font-weight: 700; }
+
+    /* ── Alertas ───────────────────────────────────────────────── */
+    .alerta-lista { display: flex; flex-direction: column; gap: .6rem; }
+    .alerta-item {
+      padding: .75rem 1rem;
+      border-radius: 8px;
+      font-size: .83rem;
+      line-height: 1.5;
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start;
+    }
+    .alerta-item.aviso   { background: var(--laranja-cl); color: #78350f; border-left: 3px solid #f59e0b; }
+    .alerta-item.perigo  { background: var(--prim-cl);    color: #7f1d1d; border-left: 3px solid var(--prim); }
+    .alerta-item.ok      { background: var(--verde-cl);   color: #064e3b; border-left: 3px solid #10b981; }
+    .alerta-item .ico-a  { font-size: 1rem; flex-shrink: 0; margin-top: .05rem; }
+
+    /* ── Divergência destaque ──────────────────────────────────── */
+    .div-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--laranja);
+      border-radius: var(--raio);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .div-box h4 { font-size: .85rem; font-weight: 700; color: var(--laranja); margin-bottom: .5rem; }
+    .div-num    { font-size: 1.3rem; font-weight: 800; color: var(--laranja); }
+
+    /* ── Rodapé ────────────────────────────────────────────────── */
+    footer {
+      background: var(--carvao);
+      color: rgba(255,255,255,.6);
+      padding: 1.8rem 2rem;
+      text-align: center;
+    }
+    footer .footer-logo {
+      height: 32px;
+      width: auto;
+      opacity: .85;
+      filter: brightness(0) invert(1);
+      margin-bottom: .8rem;
+    }
+    footer .footer-tagline {
+      font-size: .78rem;
+      margin-bottom: .4rem;
+      color: rgba(255,255,255,.75);
+      font-weight: 500;
+    }
+    footer .footer-disc {
+      font-size: .72rem;
+      color: rgba(255,255,255,.4);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    footer .footer-sep { margin: 0 .5rem; opacity: .4; }
+
+    /* ── Stripe topo ───────────────────────────────────────────── */
+    .stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--carvao) 0%, var(--prim) 50%, var(--carvao) 100%);
+    }
+
+    /* ── Lista de arquivos selecionados ───────────────────────── */
+    #file-list {
+      margin-top: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+    .file-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--prim-cl);
+      border: 1px solid #f8a0a2;
+      border-radius: 8px;
+      padding: .3rem .75rem;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--prim-esc);
+    }
+    .file-chip .chip-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-chip .chip-rm {
+      margin-left: .5rem;
+      cursor: pointer;
+      font-size: .9rem;
+      opacity: .6;
+      background: none;
+      border: none;
+      color: var(--prim);
+      padding: 0 .2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .file-chip .chip-rm:hover { opacity: 1; }
+
+    /* ── Kpi badge lote ────────────────────────────────────────── */
+    .lote-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: .25rem .8rem;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      margin-left: .5rem;
+    }
+
+    /* ── Responsivo ────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .res-header { flex-direction: column; }
+      .container  { padding: 1.2rem .75rem 3rem; }
+      nav .logo-text .nav-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-wrap">
+    <img src="/static/img/logo_construcont.png" alt="Construcont" />
+    <div class="logo-divider"></div>
+    <div class="logo-text">
+      <span class="nav-title">Agente <span>ICMS-ST</span></span>
+      <span class="nav-sub">Análise Tributária Automatizada</span>
+    </div>
+  </div>
+  <span class="badge">IA Tributária</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-brand">CONSTRUCONT &mdash; Soluções Contábeis e Empresariais</div>
+  <h1>Análise Automática de<br><span>Substituição Tributária</span></h1>
+  <p>Envie o XML da NF-e e receba em segundos o cálculo completo do ICMS-ST com fundamentação legal, MVA ajustado, alertas de risco e memória de cálculo auditável.</p>
+  <div class="pills">
+    <span>Convênio ICMS 142/2018</span>
+    <span>MVA Ajustado</span>
+    <span>FCP-ST</span>
+    <span>DIFAL</span>
+    <span>Simples Nacional</span>
+    <span>Protocolos Interestaduais</span>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- UPLOAD CARD -->
+  <div class="card">
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Enviar XML da NF-e
+    </h2>
+
+    <div id="dropzone">
+      <input type="file" id="file-input" accept=".xml" multiple />
+      <div class="upload-icon">📂</div>
+      <div class="upload-text">Clique ou arraste um ou mais arquivos XML</div>
+      <div class="upload-sub">Múltiplos XMLs aceitos — NF-e padrão SEFAZ v4.00 — até 10 MB cada</div>
+    </div>
+    <div id="file-list"></div>
+
+    <button id="btn-analisar" disabled>Analisar ICMS-ST →</button>
+  </div>
+
+  <!-- ERRO -->
+  <div id="erro-box"></div>
+
+  <!-- LOADING -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Processando XML e consultando base legislativa…</p>
+  </div>
+
+  <!-- RESULTADO -->
+  <div id="resultado">
+
+    <!-- Cabeçalho resultado -->
+    <div class="res-header" id="res-header"></div>
+
+    <!-- KPIs -->
+    <div class="kpi-row" id="kpi-row"></div>
+
+    <!-- Divergência -->
+    <div id="div-box"></div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs"></div>
+
+    <!-- Tab: Itens -->
+    <div class="tab-pane" id="tab-itens">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div class="tabela-wrap">
+          <table id="tabela-itens">
+            <thead>
+              <tr id="thead-tr">
+                <th>#</th>
+                <th id="th-nfe" style="display:none">NF-e</th>
+                <th>Produto</th>
+                <th>NCM</th>
+                <th>CEST</th>
+                <th>Incide ST</th>
+                <th>Vl. Produto</th>
+                <th>Base ST</th>
+                <th>ICMS-ST</th>
+                <th>% ST/Prod</th>
+                <th>FCP-ST</th>
+                <th>Total ST</th>
+                <th>Confiança</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-itens"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Cálculo detalhado -->
+    <div class="tab-pane" id="tab-calculo">
+      <div id="detalhe-itens"></div>
+    </div>
+
+    <!-- Tab: Alertas -->
+    <div class="tab-pane" id="tab-alertas">
+      <div class="card">
+        <h2>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Alertas e Riscos Tributários
+        </h2>
+        <div class="alerta-lista" id="alerta-lista"></div>
+      </div>
+    </div>
+
+    <!-- Tab: NF-e -->
+    <div class="tab-pane" id="tab-nfe">
+      <div class="card">
+        <h2>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Dados da NF-e
+        </h2>
+        <div class="detail-grid" id="nfe-detail"></div>
+      </div>
+    </div>
+
+    <!-- Tab: Referências -->
+    <div class="tab-pane" id="tab-refs">
+      <div class="card">
+        <h2>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Fundamentação Legal Aplicada
+        </h2>
+        <div id="refs-list" style="display:flex;flex-direction:column;gap:.5rem;"></div>
+      </div>
+    </div>
+
+  </div><!-- /resultado -->
+</div>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="footer-tagline">Construcont — Soluções Contábeis e Empresariais</div>
+  <div class="footer-disc">
+    Agente ICMS-ST <span class="footer-sep">|</span>
+    Análise orientativa com base na legislação vigente <span class="footer-sep">|</span>
+    Confirme com profissional habilitado antes de recolher
+  </div>
+</footer>
+
+<script>
+/* ── Utilitários ──────────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const fmt  = v => v != null ? `R$ ${Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.')}` : '-';
+const fmtP = v => v != null ? `${Number(v).toFixed(2).replace('.', ',')}%` : '-';
+const pct  = v => v != null ? `${Number(v).toFixed(4)}%` : '-';
+const esc  = s => String(s ?? '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ── Estado ───────────────────────────────────────────────────── */
+const dropzone  = $('dropzone');
+const fileInput = $('file-input');
+const fileList  = $('file-list');
+const btn       = $('btn-analisar');
+let selectedFiles = [];  // Array de File
+
+/* ── Atualiza lista visual de arquivos ────────────────────────── */
+function atualizarListaArquivos() {
+  fileList.innerHTML = selectedFiles.map((f, i) => `
+    <div class="file-chip">
+      <span class="chip-name">📄 ${esc(f.name)}</span>
+      <button class="chip-rm" data-idx="${i}" title="Remover">✕</button>
+    </div>`).join('');
+
+  fileList.querySelectorAll('.chip-rm').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      selectedFiles.splice(Number(b.dataset.idx), 1);
+      atualizarListaArquivos();
+    });
+  });
+
+  const n = selectedFiles.length;
+  btn.disabled = n === 0;
+  btn.textContent = n === 0 ? 'Analisar ICMS-ST →'
+    : n === 1 ? 'Analisar ICMS-ST →'
+    : `Analisar ${n} arquivos →`;
+}
+
+/* ── Adiciona arquivos à lista (evita duplicatas) ─────────────── */
+function adicionarArquivos(files) {
+  const existentes = new Set(selectedFiles.map(f => f.name + f.size));
+  for (const f of files) {
+    if (f.name.toLowerCase().endsWith('.xml') && !existentes.has(f.name + f.size)) {
+      selectedFiles.push(f);
+      existentes.add(f.name + f.size);
+    }
+  }
+  atualizarListaArquivos();
+}
+
+fileInput.addEventListener('change', () => {
+  adicionarArquivos(Array.from(fileInput.files));
+  fileInput.value = '';  // permite re-selecionar mesmos arquivos
+});
+
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag-over');
+  adicionarArquivos(Array.from(e.dataTransfer.files));
+});
+
+/* ── Envio ────────────────────────────────────────────────────── */
+btn.addEventListener('click', async () => {
+  if (!selectedFiles.length) return;
+
+  $('erro-box').style.display = 'none';
+  $('resultado').style.display = 'none';
+  $('loading').style.display = 'block';
+  btn.disabled = true;
+
+  const fd = new FormData();
+  selectedFiles.forEach(f => fd.append('xml', f));
+
+  try {
+    const resp = await fetch('/analisar', { method: 'POST', body: fd });
+    const data = await resp.json();
+    $('loading').style.display = 'none';
+
+    if (data.erro || data.status === 'erro') {
+      $('erro-box').innerHTML = '⚠️ ' + esc(data.mensagem || (data.mensagens || []).join('; '));
+      $('erro-box').style.display = 'block';
+    } else {
+      renderResultado(data);
+      $('resultado').style.display = 'block';
+    }
+  } catch (e) {
+    $('loading').style.display = 'none';
+    $('erro-box').innerHTML = '⚠️ Erro ao comunicar com o servidor: ' + esc(e.message);
+    $('erro-box').style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ── Render resultado ─────────────────────────────────────────── */
+function renderResultado(d) {
+  const nfe   = d.nfe   || {};
+  const cons  = d.consolidado || {};
+  const itens = d.itens || [];
+  const isLote = d.modo === 'lote';
+  const nArquivos = d.total_arquivos || 1;
+
+  /* ── Header ── */
+  const totalDecl = cons.total_st_declarado_xml || 0;
+  const totalCalc = cons.total_recolher || 0;
+  const diff = totalCalc - totalDecl;
+
+  const headerSub = isLote
+    ? `${nArquivos} NF-es analisadas &nbsp;|&nbsp; ${itens.length} itens no total`
+    : `NF-e ${esc(nfe.numero || '-')} &nbsp;|&nbsp; Série ${esc(nfe.serie || '-')} &nbsp;|&nbsp; ${esc(nfe.emitente_uf)} → ${esc(nfe.destinatario_uf)}`;
+
+  $('res-header').innerHTML = `
+    <div>
+      <div class="res-titulo">Total ICMS-ST a Recolher (calculado)${isLote ? '<span class="lote-badge">LOTE</span>' : ''}</div>
+      <div class="res-total">${fmt(totalCalc)}</div>
+      <div class="res-nfe">${headerSub}</div>
+    </div>
+    <div>
+      <div class="badge-conf">${isLote ? nArquivos + ' NF-es' : 'Emissão: ' + esc((nfe.data_emissao || '').substring(0,10))}</div>
+    </div>`;
+
+  /* ── KPIs ── */
+  const vlProd = cons.total_valor_produtos;
+  const pctST  = cons.percentual_st_sobre_produto;
+  $('kpi-row').innerHTML = `
+    <div class="kpi"><div class="kpi-label">ICMS-ST Calculado</div><div class="kpi-val verm">${fmt(cons.total_icms_st_calculado)}</div></div>
+    <div class="kpi"><div class="kpi-label">FCP-ST</div><div class="kpi-val verde">${fmt(cons.total_fcp_st)}</div></div>
+    <div class="kpi"><div class="kpi-label">Valor dos Produtos</div><div class="kpi-val">${fmt(vlProd)}</div></div>
+    <div class="kpi" title="ICMS-ST ÷ Valor dos Produtos"><div class="kpi-label">% ST sobre Produtos</div><div class="kpi-val verm">${fmtP(pctST)}</div></div>
+    <div class="kpi"><div class="kpi-label">ST Declarada no XML</div><div class="kpi-val">${fmt(totalDecl)}</div></div>
+    <div class="kpi"><div class="kpi-label">Itens analisados</div><div class="kpi-val">${itens.length}</div></div>
+    ${isLote
+      ? `<div class="kpi"><div class="kpi-label">NF-es processadas</div><div class="kpi-val">${nArquivos}</div></div>`
+      : `<div class="kpi"><div class="kpi-label">CRT Emitente</div><div class="kpi-val">${esc({'1':'Simples Nacional','2':'SN Excesso','3':'Regime Normal'}[nfe.emitente_crt] || nfe.emitente_crt)}</div></div>`
+    }
+    ${!isLote ? `<div class="kpi"><div class="kpi-label">Destinatário Contribuinte</div><div class="kpi-val ${nfe.destinatario_contribuinte ? 'verde' : 'laranja'}">${nfe.destinatario_contribuinte ? 'Sim' : 'Não'}</div></div>` : ''}`;
+
+  /* ── Divergência ── */
+  let divHtml = '';
+  if (Math.abs(diff) > 0.1) {
+    const sub = diff > 0
+      ? '⚠️ ST possivelmente <strong>subdeclarada</strong>. Risco de autuação fiscal.'
+      : '⚠️ ST possivelmente <strong>sobredeclarada</strong>. Verificar possibilidade de ressarcimento.';
+    divHtml = `<div class="div-box">
+      <h4>Divergência entre Calculado × Declarado</h4>
+      <div class="div-num">${diff > 0 ? '+' : ''}${fmt(diff)}</div>
+      <p style="margin-top:.4rem;font-size:.83rem;">${sub}</p>
+    </div>`;
+  }
+  // Avisos de arquivos com erro (lote)
+  if (d.erros && d.erros.length) {
+    divHtml += `<div class="div-box" style="border-color:#f8a0a2;background:var(--prim-cl);">
+      <h4 style="color:var(--prim);">⚠️ Arquivos com erro (${d.erros.length})</h4>
+      ${d.erros.map(e => `<p style="font-size:.83rem;margin-top:.3rem;">${esc(e.arquivo)}: ${esc(e.erro)}</p>`).join('')}
+    </div>`;
+  }
+  $('div-box').innerHTML = divHtml;
+
+  /* ── Tabs ── */
+  const tabDefs = [
+    { id: 'tab-itens',   label: `Itens (${itens.length})` },
+    { id: 'tab-calculo', label: 'Memória de Cálculo' },
+    { id: 'tab-alertas', label: 'Alertas' },
+    { id: 'tab-nfe',     label: isLote ? `NF-es (${nArquivos})` : 'Dados da NF-e' },
+    { id: 'tab-refs',    label: 'Referências Legais' },
+  ];
+  $('tabs').innerHTML = tabDefs.map((t, i) =>
+    `<button class="tab-btn${i===0?' ativo':''}" data-tab="${t.id}">${esc(t.label)}</button>`
+  ).join('');
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('ativo'));
+  $('tab-itens').classList.add('ativo');
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('ativo'));
+      document.querySelectorAll('.tab-pane').forEach(x => x.classList.remove('ativo'));
+      b.classList.add('ativo');
+      $(b.dataset.tab).classList.add('ativo');
+    });
+  });
+
+  /* ── Coluna NF-e na tabela (visível só em lote) ── */
+  $('th-nfe').style.display = isLote ? '' : 'none';
+
+  /* ── Tabela de itens ── */
+  $('tbody-itens').innerHTML = itens.map((it, i) => {
+    const confTag = it.nivel_confianca === 'ALTO' ? 'tag-alto' : it.nivel_confianca === 'MÉDIO' ? 'tag-medio' : 'tag-baixo';
+    const pctItem = it.valor_produto > 0
+      ? fmtP(it.total_recolher / it.valor_produto * 100)
+      : '-';
+    return `<tr>
+      <td>${i+1}</td>
+      ${isLote ? `<td style="font-size:.75rem;color:var(--carvao-md);">${esc(it.nfe_numero||'-')}</td>` : ''}
+      <td style="max-width:200px;word-break:break-word;font-weight:600;">${esc(it.descricao)}</td>
+      <td><code style="font-size:.75rem;">${esc(it.ncm)}</code></td>
+      <td><code style="font-size:.75rem;">${esc(it.cest)||'-'}</code></td>
+      <td><span class="tag ${it.ha_incidencia_st ? 'tag-sim' : 'tag-nao'}">${it.ha_incidencia_st ? 'SIM' : 'NÃO'}</span></td>
+      <td>${fmt(it.valor_produto)}</td>
+      <td>${fmt(it.base_st)}</td>
+      <td style="font-weight:700;color:var(--prim);">${fmt(it.icms_st)}</td>
+      <td style="font-weight:700;color:var(--prim-esc);">${pctItem}</td>
+      <td>${fmt(it.fcp_st)}</td>
+      <td style="font-weight:800;color:var(--carvao);">${fmt(it.total_recolher)}</td>
+      <td><span class="tag ${confTag}">${esc(it.nivel_confianca)}</span></td>
+    </tr>`;
+  }).join('');
+
+  /* ── Detalhe de cálculo ── */
+  $('detalhe-itens').innerHTML = itens.map((it, i) => {
+    const passos = (it.passos_calculo || []).join('\n\n');
+    const passosHtml = passos
+      .replace(/\b(\d+\. [A-ZÇÃÁÉÍÓÚ ]+(?:—[^\n]*)?)(\n)/g,
+        '<span class="passo-n">$1</span>$2')
+      .replace(/(R\$ [\d.,]+)/g, '<span class="passo-result">$1</span>')
+      .replace(/(Fórmula:[^\n]+)/g, '<span class="passo-formula">$1</span>');
+
+    const pctItem = it.valor_produto > 0
+      ? fmtP(it.total_recolher / it.valor_produto * 100) : '-';
+
+    return `<div class="item-detail">
+      <h3>Item ${i+1}${isLote ? ` <span style="font-size:.75rem;color:var(--carvao-md);font-weight:500;">(NF-e ${esc(it.nfe_numero||'-')})</span>` : ''} — <span>${esc(it.descricao)}</span></h3>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="detail-label">Valor do Produto</span><span class="detail-val">${fmt(it.valor_produto)}</span></div>
+        <div class="detail-row"><span class="detail-label">% ST sobre Produto</span><span class="detail-val" style="color:var(--prim);">${pctItem}</span></div>
+        <div class="detail-row"><span class="detail-label">NCM</span><span class="detail-val">${esc(it.ncm)}</span></div>
+        <div class="detail-row"><span class="detail-label">CEST</span><span class="detail-val">${esc(it.cest)||'-'}</span></div>
+        <div class="detail-row"><span class="detail-label">Protocolo / Convênio</span><span class="detail-val">${esc(it.protocolo)||'-'}</span></div>
+        <div class="detail-row"><span class="detail-label">Alíquota Interestadual</span><span class="detail-val">${pct(it.aliquota_interestadual)}</span></div>
+        <div class="detail-row"><span class="detail-label">Alíquota Interna (destino)</span><span class="detail-val">${pct(it.aliquota_interna)}</span></div>
+        <div class="detail-row"><span class="detail-label">MVA Original</span><span class="detail-val">${pct(it.mva_original)}</span></div>
+        <div class="detail-row"><span class="detail-label">MVA Ajustado</span><span class="detail-val">${it.mva_ajustado ? pct(it.mva_ajustado) : 'N/A'}</span></div>
+        <div class="detail-row"><span class="detail-label">ICMS Próprio</span><span class="detail-val">${fmt(it.icms_proprio)}</span></div>
+        <div class="detail-row"><span class="detail-label">Base ST</span><span class="detail-val">${fmt(it.base_st)}</span></div>
+        <div class="detail-row"><span class="detail-label">ICMS-ST</span><span class="detail-val" style="color:var(--prim);font-size:.95rem;">${fmt(it.icms_st)}</span></div>
+        <div class="detail-row"><span class="detail-label">FCP-ST</span><span class="detail-val">${fmt(it.fcp_st)}</span></div>
+        <div class="detail-row"><span class="detail-label">Responsável recolhimento</span><span class="detail-val">${esc(it.responsavel)}</span></div>
+      </div>
+      ${passosHtml ? `<div class="passos-box">${passosHtml}</div>` : ''}
+      ${(it.fundamento_legal && it.ha_incidencia_st) ? `<p style="margin-top:.8rem;font-size:.78rem;color:#6b7280;">📖 ${esc(it.fundamento_legal)}</p>` : ''}
+    </div>`;
+  }).join('');
+
+  /* ── Alertas ── */
+  const todosAlertas = [];
+  itens.forEach((it, i) => {
+    (it.alertas || []).forEach(a => todosAlertas.push({ item: i+1, desc: it.descricao, texto: a, nfe: it.nfe_numero }));
+  });
+  if (todosAlertas.length === 0) {
+    $('alerta-lista').innerHTML = '<div class="alerta-item ok"><span class="ico-a">✅</span><span>Nenhum alerta identificado. Operação dentro do padrão esperado.</span></div>';
+  } else {
+    $('alerta-lista').innerHTML = todosAlertas.map(a => {
+      const isPer = a.texto.toUpperCase().includes('DIVERGÊN') || a.texto.toUpperCase().includes('RISCO') || a.texto.toUpperCase().includes('AUTUAÇ');
+      const prefNfe = isLote && a.nfe ? `NF-e ${esc(a.nfe)} · ` : '';
+      return `<div class="alerta-item ${isPer ? 'perigo' : 'aviso'}">
+        <span class="ico-a">${isPer ? '🔴' : '⚠️'}</span>
+        <span><strong>${prefNfe}Item ${a.item} (${esc(a.desc.substring(0,30))}…):</strong> ${esc(a.texto)}</span>
+      </div>`;
+    }).join('');
+  }
+
+  /* ── Dados da NF-e ── */
+  if (isLote) {
+    // Mostra resumo de cada NF-e em modo lote
+    $('nfe-detail').innerHTML = '';
+    $('nfe-detail').style.display = 'block';
+    $('nfe-detail').parentElement.querySelector('h2').textContent = `NF-es Analisadas (${nArquivos})`;
+    $('nfe-detail').innerHTML = (d.nfes || []).map((r, i) => {
+      const n = r.nfe || {};
+      return `<div class="detail-row" style="grid-column:1/-1;">
+        <span class="detail-label">NF-e ${i+1} — ${esc(r.nome_arquivo || '-')}</span>
+        <span class="detail-val">${esc(n.emitente_uf||'-')} → ${esc(n.destinatario_uf||'-')} &nbsp;|&nbsp; Nº ${esc(n.numero||'-')} &nbsp;|&nbsp; ST: ${fmt(r.consolidado.total_recolher)}</span>
+      </div>`;
+    }).join('');
+  } else {
+    const campos = [
+      ['Número', nfe.numero], ['Série', nfe.serie], ['Data Emissão', (nfe.data_emissao||'').substring(0,10)],
+      ['Chave de Acesso', nfe.chave], ['CNPJ Emitente', nfe.emitente_cnpj], ['UF Emitente', nfe.emitente_uf],
+      ['Regime (CRT)', {'1':'Simples Nacional','2':'SN Excesso','3':'Regime Normal'}[nfe.emitente_crt] || nfe.emitente_crt],
+      ['CNPJ/CPF Dest.', nfe.destinatario_cnpj_cpf], ['UF Destino', nfe.destinatario_uf],
+      ['Contribuinte', nfe.destinatario_contribuinte ? 'Sim' : 'Não'],
+    ];
+    $('nfe-detail').innerHTML = campos.map(([l,v]) =>
+      `<div class="detail-row"><span class="detail-label">${esc(l)}</span><span class="detail-val" style="word-break:break-all;">${esc(v||'-')}</span></div>`
+    ).join('');
+  }
+
+  /* ── Refs legais ── */
+  const refs = new Set();
+  itens.forEach(it => { if (it.legislacao) it.legislacao.split('|').forEach(r => refs.add(r.trim())); });
+  refs.add('LC 87/1996 (Lei Kandir) — arts. 6º a 10 (Substituição Tributária)');
+  refs.add('Convênio ICMS 142/2018 — Framework nacional da ST');
+  refs.add('Resolução SF 22/1989 — Alíquotas interestaduais');
+  refs.add('EC 87/2015 + Convênio ICMS 236/2021 — DIFAL não contribuintes');
+  $('refs-list').innerHTML = [...refs].filter(Boolean).map(r =>
+    `<div class="alerta-item ok" style="border-left-color:var(--prim);"><span class="ico-a">📖</span><span style="font-size:.82rem;">${esc(r)}</span></div>`
+  ).join('');
+}
+</script>
+</body>
+</html>
